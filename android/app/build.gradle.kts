@@ -17,6 +17,9 @@ android {
             // (Pixel 8) and the loader never picks them, so don't ship them.
             useLegacyPackaging = true
             excludes += setOf("**/libggml-cpu-android_armv9*.so")
+            // The app is arm64 only. Without these, the APK installs on other
+            // phones and then fails to start.
+            excludes += setOf("lib/armeabi-v7a/**", "lib/x86/**", "lib/x86_64/**")
         }
     }
 
@@ -45,6 +48,10 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            // The llama.cpp plugin finds Kotlin callbacks by name from native code.
+            // R8 renames them, which crashes the app when a model loads.
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }
