@@ -2,22 +2,15 @@
 
 An Android app that controls your phone with AI and no internet, plus the 1.5B model I trained for it. The app reads what is on the screen, the model picks the next action, and the app taps, types or scrolls for you.
 
-There is no APK yet, so for now you need to build the app yourself.
+## Download the app
 
-## Build the app
+Get `private-agent-offline-1.0.0-beta.apk` from the [releases page](https://github.com/orailnoor/private-agent-offline/releases). You need a 64-bit ARM phone with Android 9 or newer.
 
-You need Flutter with Dart 3.12.2 or newer, the Android SDK and NDK, and a 64-bit ARM phone with Android 9 or newer.
-
-```bash
-git clone https://github.com/orailnoor/private-agent-offline.git
-cd private-agent-offline
-flutter pub get
-flutter build apk --release --target-platform android-arm64
-```
+This is a beta. This build has not been tested on a phone yet, so please open an issue if something breaks.
 
 ## Use it
 
-1. Download the model below and copy it to your phone.
+1. Install the app, then download the model below to your phone.
 2. In the app, open Settings and choose "On-device (offline)".
 3. Tap "Import .gguf file", pick the model and load it.
 4. Turn on the accessibility service when the app asks. It needs this to read the screen and tap.
@@ -32,6 +25,17 @@ Get `private-agent-qwen2.5-1.5b-Q4_K_M.gguf` (986 MB) from the [releases page](h
 SHA-256: `49b6219c1632169abcbc4cb291e419bb33596ff3b79a5cc67198287360d01465`
 
 The model expects one exact prompt format. See [FORMAT.md](FORMAT.md).
+
+## Build it yourself
+
+You need Flutter with Dart 3.12.2 or newer, the Android SDK and NDK, and a 64-bit ARM phone with Android 9 or newer.
+
+```bash
+git clone https://github.com/orailnoor/private-agent-offline.git
+cd private-agent-offline
+flutter pub get
+flutter build apk --release --target-platform android-arm64
+```
 
 ## How the model was trained
 
